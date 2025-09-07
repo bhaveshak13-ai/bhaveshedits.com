@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Graphic Design Services</title>
+<style>
+  /* Custom styles for 3D effects and overrides */
+  body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  .hero {
+    background-image: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9789b67d-6187-4378-9c85-99e65692fd5b.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: white;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .service-card {
+    background: linear-gradient(145deg, #FFC107, #FF8A65);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 300px;
+    height: 320px;
+    padding: 20px;
+    box-shadow: 12px 12px 25px rgba(0,0,0,0.3), -12px -12px 25px rgba(255,255,255,0.1);
+    color: #333;
+    cursor: pointer;
+    perspective: 1000px;
+    transition: all 0.4s ease;
+  }
+  .service-inner {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #FFEB3B, #FF9800);
+    padding: 20px;
+    box-shadow: inset 8px 8px 16px rgba(255,255,255,0.3), inset -8px -8px 16px rgba(0,0,0,0.1);
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover .service-inner {
+    transform: rotateY(15deg) rotateX(10deg) scale(1.05);
+  }
+  .service-price {
+    color: #D32F2F;
+  }
+  .contact {
+    background: linear-gradient(135deg, #81C784, #4CAF50);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.3), -10px -10px 20px rgba(255,255,255,0.1);
+    color: white;
+  }
+  input, textarea, select {
+    background: rgba(255,255,255,0.9);
+    border: 2px solid #FF6B6B;
+    color: #333;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+  }
+  button {
+    background: linear-gradient(135deg, #FFC107, #FF5722);
+    border: none;
+    padding: 15px;
+    border-radius: 15px;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+  }
+  button:hover {
+    background: linear-gradient(135deg, #FF9800, #E64A19);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+  }
+  .upi-info {
+    display: none;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    border-radius: 10px;
+    color: #333;
+    margin-top: 10px;
+    text-align: center;
+  }
+  .upi-info img {
+    margin-top: 10px;
+    width: 150px;
+    height: 150px;
+  }
+  #service-details {
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+  }
+  #submissions-list {
+    margin-top: 30px;
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    border-radius: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  #submissions-list div {
+    background: rgba(255,255,255,0.3);
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    color: #000;
+  }
+</style>
+</head>
+<body class="text-white">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="text-5xl font-bold mb-4">Vibrant Graphic Design Services</h1>
+      <p class="text-xl max-w-2xl mx-auto">Transform your ideas into stunning visuals! Specializing in editing banners, photos, videos, logos, and wedding banners with creative flair.</p>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="py-16 px-4 bg-gradient-to-r from-purple-400 via-pink-500 to-red-500">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-12">Our Services</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="services-list">
+        <article class="service-card" tabindex="0" data-service="Types Editing">
+          <div class="service-inner">
+            <h2 class="text-2xl font-bold mb-4 service-title">Types Editing</h2>
+            <p class="mb-4 service-desc">Text and typography editing for banners, posters, and more with colorful accents.</p>
+            <p class="text-xl font-semibold service-price">₹100 per project</p>
+          </div>
+        </article>
+        <article class="service-card" tabindex="0" data-service="Banner Editing">
+          <div class="service-inner">
+            <h2 class="text-2xl font-bold mb-4 service-title">Banner Editing</h2>
+            <p class="mb-4 service-desc">Custom banner design and editing for events and promotions in vibrant styles.</p>
+            <p class="text-xl font-semibold service-price">₹300 per banner</p>
+          </div>
+        </article>
+        <article class="service-card" tabindex="0" data-service="Photo Editing">
+          <div class="service-inner">
+            <h2 class="text-2xl font-bold mb-4 service-title">Photo Editing</h2>
+            <p class="mb-4 service-desc">Retouching, color correction, and enhancement of photos with artistic touches.</p>
+            <p class="text-xl font-semibold service-price">₹300 per photo</p>
+          </div>
+        </article>
+        <article class="service-card" tabindex="0" data-service="Video Editing">
+          <div class="service-inner">
+            <h2 class="text-2xl font-bold mb-4 service-title">Video Editing</h2>
+            <p class="mb-4 service-desc">Basic video editing, trimming, and effects for short clips in dynamic sequences.</p>
+            <p class="text-xl font-semibold service-price">₹300 per video (up to 5 mins)</p>
+          </div>
+        </article>
+        <article class="service-card" tabindex="0" data-service="Logo Editing">
+          <div class="service-inner">
+            <h2 class="text-2xl font-bold mb-4 service-title">Logo Editing</h2>
+            <p class="mb-4 service-desc">Logo touch-ups, vectorizing, and redesign with bold, colorful elements.</p>
+            <p class="text-xl font-semibold service-price">₹100 per logo</p>
+          </div>
+        </article>
+        <article class="service-card" tabindex="0" data-service="Wedding Banner Editing">
+          <div class="service-inner">
+            <h2 class="text-2xl font-bold mb-4 service-title">Wedding Banner Editing</h2>
+            <p class="mb-4 service-desc">Elegant and personalized wedding banner design and editing in romantic hues.</p>
+            <p class="text-xl font-semibold service-price">₹400 per banner</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="py-16 px-4 bg-cover bg-center" style="background-image: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0a759c13-0812-4ce2-8790-79c1fe9f4446.png');">
+    <div class="max-w-md mx-auto">
+      <div class="contact">
+        <h2 class="text-3xl font-bold text-center mb-6">Contact Me</h2>
+        <p class="text-center mb-4">Email: bhaveshak13@gmail.com</p>
+        <p class="text-center mb-6">Phone: 9373715315</p>
+        <p class="text-center mb-6">Payments: Accepts UPI for quick and secure transactions.</p>
+        <form id="contactForm" novalidate>
+          <label for="name" class="block text-lg font-semibold mb-2">Full Name *</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required minlength="3" class="w-full mb-4" />
+
+          <label for="email" class="block text-lg font-semibold mb-2">Email Address *</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required class="w-full mb-4" />
+
+          <label for="service" class="block text-lg font-semibold mb-2">Select Service *</label>
+          <select id="service" name="service" required class="w-full mb-4">
+            <option value="" disabled selected>Choose a service</option>
+            <option>Types Editing</option>
+            <option>Banner Editing</option>
+            <option>Photo Editing</option>
+            <option>Video Editing</option>
+            <option>Logo Editing</option>
+            <option>Wedding Banner Editing</option>
+          </select>
+
+          <label for="payment" class="block text-lg font-semibold mb-2">Preferred Payment Method *</label>
+          <select id="payment" name="payment" required class="w-full mb-4">
+            <option value="" disabled selected>Select Payment Method</option>
+            <option value="UPI App">UPI App</option>
+          </select>
+
+          <div id="upi-info" class="upi-info">
+            <p><strong>UPI ID:</strong> 9373715315@ybl</p>
+            <p>Scan the QR code below to pay directly:</p>
+            <img src="Scanner.jpeg" alt="UPI QR code for payment" />
+          </div>
+
+          <div id="service-details"></div>
+
+          <label for="message" class="block text-lg font-semibold mb-2">Additional Details</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell me more about your project and payment preferences..." class="w-full mb-4"></textarea>
+
+          <button type="submit" class="w-full">Send Message</button>
+        </form>
+        <p id="formMessage" role="alert" class="mt-4 text-center font-semibold"></p>
+        <div id="submissions-list" aria-live="polite" aria-label="Recent submissions">
+          <h3 class="text-lg font-bold mb-2">Recent Submissions:</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  // Service descriptions
+  const serviceDescs = {
+    "Types Editing": "This includes professional text editing for banners and posters. We ensure typography is clear, attractive, and matches your brand with colorful accents.",
+    "Banner Editing": "Custom design and editing for event banners in vibrant styles. Ideal for promotions and events.",
+    "Photo Editing": "High-quality photo retouching, color correction, and artistic enhancements to make your images pop.",
+    "Video Editing": "Basic editing including trimming, adding effects, and sequences for short videos up to 5 minutes.",
+    "Logo Editing": "Touch-ups, vectorizing, or complete redesigns for logos with bold and colorful elements.",
+    "Wedding Banner Editing": "Personalized, elegant designs for wedding banners in romantic hues."
+  };
+
+  // Handle service selection to show details
+  const serviceSelect = document.getElementById('service');
+  const serviceDetails = document.getElementById('service-details');
+  serviceSelect.addEventListener('change', () => {
+    const selected = serviceSelect.value;
+    if (selected) {
+      serviceDetails.innerHTML = `<h4 class="text-lg font-semibold mb-2">Service Details:</h4><p>${serviceDescs[selected]}</p>`;
+    } else {
+      serviceDetails.innerHTML = '';
+    }
+  });
+
+  // Handle payment method selection for UPI info
+  const paymentSelect = document.getElementById('payment');
+  const upiInfo = document.getElementById('upi-info');
+  paymentSelect.addEventListener('change', () => {
+    if (paymentSelect.value === 'UPI App') {
+      upiInfo.style.display = 'block';
+    } else {
+      upiInfo.style.display = 'none';
+    }
+  });
+
+  // Service card click to auto-select
+  const serviceCards = document.querySelectorAll('.service-card');
+  serviceCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const service = card.getAttribute('data-service');
+      serviceSelect.value = service;
+      serviceSelect.dispatchEvent(new Event('change'));
+    });
+  });
+
+  // Form validation and submission simulation with local storage
+  const form = document.getElementById('contactForm');
+  const formMessage = document.getElementById('formMessage');
+  const submissionsListContainer = document.getElementById('submissions-list');
+
+  // Load previous submissions
+  let submissions = JSON.parse(localStorage.getItem('submissions')) || [];
+  updateSubmissionsDisplay();
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    formMessage.textContent = '';
+    formMessage.style.color = '#FFC107';
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const service = form.service.value;
+    const payment = form.payment.value;
+    const message = form.message.value.trim();
+
+    // Basic validation
+    if (name.length < 3) {
+      formMessage.textContent = 'Please enter a valid name (at least 3 characters).';
+      form.name.focus();
+      return;
+    }
+    if (!validateEmail(email)) {
+      formMessage.textContent = 'Please enter a valid email address.';
+      form.email.focus();
+      return;
+    }
+    if (!service) {
+      formMessage.textContent = 'Please select a service.';
+      form.service.focus();
+      return;
+    }
+    if (payment !== 'UPI App') {
+      formMessage.textContent = 'Please select the UPI App payment method.';
+      form.payment.focus();
+      return;
+    }
+
+    // Simulate sending message and store locally
+    const submission = { name, email, service, payment, message, date: new Date().toLocaleString() };
+    submissions.push(submission);
+    localStorage.setItem('submissions', JSON.stringify(submissions));
+    updateSubmissionsDisplay();
+
+    formMessage.style.color = '#8BC34A';
+    formMessage.textContent = 'Thank you, your message has been sent! I will contact you soon. For UPI payments, you can proceed with the details provided.';
+
+    // Reset form
+    form.reset();
+    serviceDetails.innerHTML = '';
+    upiInfo.style.display = 'none';
+  });
+
+  function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email.toLowerCase());
+  }
+
+  function updateSubmissionsDisplay() {
+    if (submissions.length === 0) {
+      submissionsListContainer.innerHTML = '<h3 class="text-lg font-bold mb-2">Recent Submissions:</h3><p>No submissions yet.</p>';
+      return;
+    }
+    submissionsListContainer.innerHTML = '<h3 class="text-lg font-bold mb-2">Recent Submissions:</h3>' + submissions.map(sub => `
+      <div class="bg-white bg-opacity-20 p-3 rounded mb-2">
+        <p><strong>Name:</strong> ${sub.name}</p>
+        <p><strong>Email:</strong> ${sub.email}</p>
+        <p><strong>Service:</strong> ${sub.service}</p>
+        <p><strong>Payment:</strong> ${sub.payment}</p>
+        <p><strong>Message:</strong> ${sub.message || 'N/A'}</p>
+        <p><small>Date: ${sub.date}</small></p>
+      </div>
+    `).join('');
+  }
+</script>
+</body>
+</html>
+</content>
+</create_file>
